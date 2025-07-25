@@ -19,7 +19,6 @@ import HeritageMap, { Village } from '@/components/heritage/HeritageMap';
 import VillageProfile from '@/components/heritage/VillageProfile';
 import MetricsCards from '@/components/heritage/MetricsCards';
 import RegionalStats from '@/components/heritage/RegionalStats';
-import DigitalTwin3D from '@/components/heritage/DigitalTwin3D';
 import SmartSuggestions from '@/components/heritage/SmartSuggestions';
 
 // Mock data
@@ -248,9 +247,9 @@ const HeritageDashboard: React.FC = () => {
           </section>
 
           {/* Main Content Grid */}
-          <div className="grid grid-cols-1 xl:grid-cols-5 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
             {/* Map and Village Profile - Takes up 3 columns on large screens */}
-            <div className="xl:col-span-3 space-y-6">
+            <div className="lg:col-span-3 space-y-6">
               {/* Interactive Map */}
               <section>
                 <div className="flex items-center justify-between mb-4">
@@ -293,11 +292,6 @@ const HeritageDashboard: React.FC = () => {
                 </section>
               )}
 
-              {/* 3D Digital Twin */}
-              <section>
-                <DigitalTwin3D />
-              </section>
-
               {/* Smart Suggestions */}
               <section>
                 <SmartSuggestions />
@@ -305,7 +299,7 @@ const HeritageDashboard: React.FC = () => {
             </div>
 
             {/* Sidebar - Regional Stats */}
-            <div className="xl:col-span-2">
+            <div className="lg:col-span-1">
               <RegionalStats />
             </div>
           </div>
