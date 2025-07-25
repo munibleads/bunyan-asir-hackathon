@@ -30,51 +30,51 @@ const mockSuggestions: Suggestion[] = [
     id: '1',
     type: 'documentation',
     priority: 'high',
-    title: 'Prioritize drone re-survey for Al-Abla Village',
-    description: 'Last comprehensive scan completed 18 months ago. Recent weather patterns suggest potential structural changes.',
-    location: 'Al-Abla Village',
-    timeframe: '2 weeks',
-    impact: 'Critical for preservation planning'
+    title: 'إعطاء الأولوية لإعادة المسح بالطائرات المسيرة لقرية العبلاء',
+    description: 'آخر مسح شامل تم إنجازه قبل 18 شهراً. الأنماط الجوية الأخيرة تشير إلى تغييرات هيكلية محتملة.',
+    location: 'قرية العبلاء',
+    timeframe: 'أسبوعان',
+    impact: 'حاسم لتخطيط الحفظ'
   },
   {
     id: '2',
     type: 'preservation',
     priority: 'high',
-    title: 'Immediate structural assessment for Al-Yanfa Village',
-    description: 'Persistent high humidity readings (85%+) for 72+ hours indicate urgent intervention needed.',
-    location: 'Al-Yanfa Village',
-    timeframe: '1 week',
-    impact: 'Prevent irreversible damage'
+    title: 'تقييم هيكلي فوري لقرية الينفع',
+    description: 'قراءات رطوبة عالية مستمرة (85%+) لأكثر من 72 ساعة تشير إلى الحاجة لتدخل عاجل.',
+    location: 'قرية الينفع',
+    timeframe: 'أسبوع واحد',
+    impact: 'منع الضرر غير القابل للإصلاح'
   },
   {
     id: '3',
     type: 'development',
     priority: 'medium',
-    title: 'Review urban expansion plans near Bani Malik Village',
-    description: 'Proposed construction within 500m buffer zone. Impact assessment required.',
-    location: 'Bani Malik Village',
-    timeframe: '1 month',
-    impact: 'Prevent heritage encroachment'
+    title: 'مراجعة خطط التوسع العمراني بالقرب من قرية بني مالك',
+    description: 'البناء المقترح ضمن منطقة عازلة 500 متر. مطلوب تقييم الأثر.',
+    location: 'قرية بني مالك',
+    timeframe: 'شهر واحد',
+    impact: 'منع التعدي على التراث'
   },
   {
     id: '4',
     type: 'monitoring',
     priority: 'medium',
-    title: 'IoT sensor deployment for Wadi Bin Hashbal',
-    description: 'Establish baseline environmental data for unmonitored heritage structures.',
-    location: 'Wadi Bin Hashbal',
-    timeframe: '3 weeks',
-    impact: 'Enable proactive preservation'
+    title: 'نشر أجهزة استشعار إنترنت الأشياء لوادي بن هشبل',
+    description: 'إنشاء بيانات بيئية أساسية للهياكل التراثية غير المراقبة.',
+    location: 'وادي بن هشبل',
+    timeframe: '3 أسابيع',
+    impact: 'تمكين الحفظ الاستباقي'
   },
   {
     id: '5',
     type: 'preservation',
     priority: 'low',
-    title: 'Maintenance schedule for Rijal Almaa protective barriers',
-    description: 'Annual maintenance due for moisture protection systems.',
-    location: 'Rijal Almaa Village',
-    timeframe: '2 months',
-    impact: 'Maintain protection systems'
+    title: 'جدولة صيانة الحواجز الواقية لرجال ألمع',
+    description: 'الصيانة السنوية مستحقة لأنظمة الحماية من الرطوبة.',
+    location: 'قرية رجال ألمع',
+    timeframe: 'شهران',
+    impact: 'الحفاظ على أنظمة الحماية'
   }
 ];
 
@@ -96,11 +96,28 @@ const getTypeColor = (type: Suggestion['type']) => {
   }
 };
 
+const getTypeText = (type: Suggestion['type']) => {
+  switch (type) {
+    case 'documentation': return 'توثيق';
+    case 'preservation': return 'حفظ';
+    case 'development': return 'تطوير';
+    case 'monitoring': return 'مراقبة';
+  }
+};
+
 const getPriorityColor = (priority: Suggestion['priority']) => {
   switch (priority) {
     case 'high': return 'bg-heritage-danger text-heritage-danger-foreground';
     case 'medium': return 'bg-heritage-warning text-heritage-warning-foreground';
     case 'low': return 'bg-heritage-success text-heritage-success-foreground';
+  }
+};
+
+const getPriorityText = (priority: Suggestion['priority']) => {
+  switch (priority) {
+    case 'high': return 'عالي';
+    case 'medium': return 'متوسط';
+    case 'low': return 'منخفض';
   }
 };
 
@@ -114,11 +131,11 @@ const SmartSuggestions: React.FC = () => {
         <div className="flex items-center gap-2">
           <Brain className="h-5 w-5 text-primary" />
           <CardTitle className="text-lg font-semibold">
-            AI-Powered Insights & Recommendations
+            رؤى وتوصيات مدعومة بالذكاء الاصطناعي
           </CardTitle>
         </div>
         <p className="text-sm text-muted-foreground">
-          Intelligent suggestions for preservation and documentation priorities
+          اقتراحات ذكية لأولويات الحفظ والتوثيق
         </p>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -127,7 +144,7 @@ const SmartSuggestions: React.FC = () => {
           <div className="space-y-3">
             <div className="flex items-center gap-2">
               <AlertTriangle className="h-4 w-4 text-heritage-danger" />
-              <h3 className="font-semibold text-sm text-heritage-danger">Urgent Actions Required</h3>
+              <h3 className="font-semibold text-sm text-heritage-danger">إجراءات عاجلة مطلوبة</h3>
             </div>
             
             {highPrioritySuggestions.map((suggestion) => (
@@ -138,10 +155,10 @@ const SmartSuggestions: React.FC = () => {
                       <div className="flex items-center gap-2">
                         <Badge className={getTypeColor(suggestion.type)}>
                           {getTypeIcon(suggestion.type)}
-                          <span className="ml-1 capitalize">{suggestion.type}</span>
+                          <span className="mr-1">{getTypeText(suggestion.type)}</span>
                         </Badge>
                         <Badge className={getPriorityColor(suggestion.priority)}>
-                          {suggestion.priority.toUpperCase()}
+                          {getPriorityText(suggestion.priority)}
                         </Badge>
                       </div>
                       
@@ -177,8 +194,8 @@ const SmartSuggestions: React.FC = () => {
                     </div>
                     
                     <Button size="sm" variant="outline">
-                      <ExternalLink className="h-3 w-3 mr-1" />
-                      View
+                      <ExternalLink className="h-3 w-3 ml-1" />
+                      عرض
                     </Button>
                   </div>
                 </CardContent>
@@ -190,7 +207,7 @@ const SmartSuggestions: React.FC = () => {
         {/* Other Suggestions */}
         {otherSuggestions.length > 0 && (
           <div className="space-y-3">
-            <h3 className="font-semibold text-sm text-foreground">Additional Recommendations</h3>
+            <h3 className="font-semibold text-sm text-foreground">توصيات إضافية</h3>
             
             {otherSuggestions.map((suggestion) => (
               <Card key={suggestion.id} className="border-l-2 border-l-muted">
@@ -200,10 +217,10 @@ const SmartSuggestions: React.FC = () => {
                       <div className="flex items-center gap-2">
                         <Badge variant="secondary" className={getTypeColor(suggestion.type)}>
                           {getTypeIcon(suggestion.type)}
-                          <span className="ml-1 capitalize">{suggestion.type}</span>
+                          <span className="mr-1">{getTypeText(suggestion.type)}</span>
                         </Badge>
                         <Badge variant="outline" className={getPriorityColor(suggestion.priority)}>
-                          {suggestion.priority}
+                          {getPriorityText(suggestion.priority)}
                         </Badge>
                       </div>
                       
@@ -232,7 +249,7 @@ const SmartSuggestions: React.FC = () => {
                     </div>
                     
                     <Button size="sm" variant="ghost">
-                      View
+                      عرض
                     </Button>
                   </div>
                 </CardContent>

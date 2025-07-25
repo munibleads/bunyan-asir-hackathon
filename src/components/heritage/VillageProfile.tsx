@@ -48,10 +48,10 @@ const VillageProfile: React.FC<VillageProfileProps> = ({ village, onClose }) => 
 
   const getStatusText = (status: Village['status']) => {
     switch (status) {
-      case 'high': return 'CRITICAL - High Risk';
-      case 'moderate': return 'MODERATE - Attention Needed';
-      case 'low': return 'LOW - Well Preserved';
-      default: return 'Not Documented';
+      case 'high': return 'حرج - خطر مرتفع';
+      case 'moderate': return 'متوسط - يحتاج انتباه';
+      case 'low': return 'منخفض - محفوظ جيداً';
+      default: return 'غير موثق';
     }
   };
 
@@ -92,7 +92,7 @@ const VillageProfile: React.FC<VillageProfileProps> = ({ village, onClose }) => 
         {/* Basic Info */}
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-medium">Current Status:</span>
+            <span className="text-sm font-medium">الحالة الحالية:</span>
             <Badge 
               className={`bg-${getStatusColor(village.status)} text-${getStatusColor(village.status)}-foreground`}
             >
@@ -101,25 +101,25 @@ const VillageProfile: React.FC<VillageProfileProps> = ({ village, onClose }) => 
           </div>
           
           <div className="flex items-center justify-between">
-            <span className="text-sm font-medium">Architectural Style:</span>
+            <span className="text-sm font-medium">النمط المعماري:</span>
             <span className="text-sm text-muted-foreground">{village.architecturalStyle}</span>
           </div>
 
           <div className="flex items-center justify-between">
-            <span className="text-sm font-medium">IoT Monitoring:</span>
+            <span className="text-sm font-medium">مراقبة إنترنت الأشياء:</span>
             <Badge variant={village.iotStatus ? "default" : "secondary"}>
-              {village.iotStatus ? "Active" : "Inactive"}
+              {village.iotStatus ? "نشط" : "غير نشط"}
             </Badge>
           </div>
 
           <div className="flex items-center justify-between">
-            <span className="text-sm font-medium">Structures Monitored:</span>
+            <span className="text-sm font-medium">المباني المراقبة:</span>
             <span className="text-sm text-muted-foreground">{village.structureCount}</span>
           </div>
 
           {village.lastSurvey && (
             <div className="flex items-center justify-between">
-              <span className="text-sm font-medium">Last Survey:</span>
+              <span className="text-sm font-medium">آخر مسح:</span>
               <span className="text-sm text-muted-foreground">{village.lastSurvey}</span>
             </div>
           )}
@@ -130,8 +130,8 @@ const VillageProfile: React.FC<VillageProfileProps> = ({ village, onClose }) => 
         {/* Detailed Data Tabs */}
         <Tabs defaultValue="sensor" className="w-full">
           <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="sensor">Sensor Data</TabsTrigger>
-            <TabsTrigger value="planning">Planning</TabsTrigger>
+            <TabsTrigger value="sensor">بيانات الاستشعار</TabsTrigger>
+            <TabsTrigger value="planning">التخطيط</TabsTrigger>
           </TabsList>
 
           <TabsContent value="sensor" className="space-y-4">
@@ -140,14 +140,14 @@ const VillageProfile: React.FC<VillageProfileProps> = ({ village, onClose }) => 
               <Card className="p-3">
                 <div className="flex items-center gap-2">
                   <Droplets className="h-4 w-4 text-heritage-danger" />
-                  <span className="text-sm font-medium">Humidity</span>
+                  <span className="text-sm font-medium">الرطوبة</span>
                 </div>
                 <div className="mt-1">
                   <span className="text-2xl font-bold text-heritage-danger">
                     {mockSensorData.current.humidity}%
                   </span>
                   <span className="text-xs text-heritage-danger-foreground ml-1">
-                    Critical
+                    حرج
                   </span>
                 </div>
               </Card>
@@ -155,14 +155,14 @@ const VillageProfile: React.FC<VillageProfileProps> = ({ village, onClose }) => 
               <Card className="p-3">
                 <div className="flex items-center gap-2">
                   <Thermometer className="h-4 w-4 text-heritage-success" />
-                  <span className="text-sm font-medium">Temperature</span>
+                  <span className="text-sm font-medium">درجة الحرارة</span>
                 </div>
                 <div className="mt-1">
                   <span className="text-2xl font-bold text-heritage-success">
-                    {mockSensorData.current.temperature}°C
+                    {mockSensorData.current.temperature}°م
                   </span>
                   <span className="text-xs text-muted-foreground ml-1">
-                    Normal
+                    طبيعي
                   </span>
                 </div>
               </Card>
@@ -170,11 +170,11 @@ const VillageProfile: React.FC<VillageProfileProps> = ({ village, onClose }) => 
               <Card className="p-3">
                 <div className="flex items-center gap-2">
                   <Wind className="h-4 w-4 text-heritage-success" />
-                  <span className="text-sm font-medium">Air Quality</span>
+                  <span className="text-sm font-medium">جودة الهواء</span>
                 </div>
                 <div className="mt-1">
                   <span className="text-lg font-bold text-heritage-success">
-                    {mockSensorData.current.airQuality}
+                    جيدة
                   </span>
                 </div>
               </Card>
@@ -182,11 +182,11 @@ const VillageProfile: React.FC<VillageProfileProps> = ({ village, onClose }) => 
               <Card className="p-3">
                 <div className="flex items-center gap-2">
                   <AlertTriangle className="h-4 w-4 text-muted-foreground" />
-                  <span className="text-sm font-medium">Vibration</span>
+                  <span className="text-sm font-medium">الاهتزاز</span>
                 </div>
                 <div className="mt-1">
                   <span className="text-lg font-bold text-muted-foreground">
-                    {mockSensorData.current.vibration}
+                    طبيعي
                   </span>
                 </div>
               </Card>
@@ -198,10 +198,10 @@ const VillageProfile: React.FC<VillageProfileProps> = ({ village, onClose }) => 
                 <div className="flex items-start gap-3">
                   <AlertTriangle className="h-5 w-5 text-heritage-danger mt-0.5" />
                   <div>
-                    <h4 className="font-semibold text-heritage-danger">Environmental Alert</h4>
+                    <h4 className="font-semibold text-heritage-danger">تنبيه بيئي</h4>
                     <p className="text-sm text-muted-foreground mt-1">
-                      High humidity detected for 72+ hours. Risk of structural decay increasing.
-                      Immediate intervention recommended.
+                      تم الكشف عن رطوبة عالية لأكثر من 72 ساعة. خطر تدهور الهيكل يتزايد.
+                      يُنصح بالتدخل الفوري.
                     </p>
                   </div>
                 </div>
@@ -210,7 +210,7 @@ const VillageProfile: React.FC<VillageProfileProps> = ({ village, onClose }) => 
 
             {/* 7-Day Trend Mock Chart */}
             <Card className="p-4">
-              <h4 className="font-semibold text-sm mb-3">7-Day Humidity Trend</h4>
+              <h4 className="font-semibold text-sm mb-3">اتجاه الرطوبة لـ 7 أيام</h4>
               <div className="flex items-end justify-between h-24 gap-2">
                 {mockSensorData.trends.map((day, index) => (
                   <div key={day.day} className="flex flex-col items-center gap-1">
@@ -227,19 +227,19 @@ const VillageProfile: React.FC<VillageProfileProps> = ({ village, onClose }) => 
 
           <TabsContent value="planning" className="space-y-4">
             <Card className="p-4">
-              <h4 className="font-semibold text-sm mb-2">Current Projects</h4>
+              <h4 className="font-semibold text-sm mb-2">المشاريع الحالية</h4>
               <p className="text-sm text-muted-foreground">
-                No active restoration projects.
+                لا توجد مشاريع ترميم نشطة.
               </p>
             </Card>
 
             <Card className="p-4">
-              <h4 className="font-semibold text-sm mb-2">Proposed Interventions</h4>
+              <h4 className="font-semibold text-sm mb-2">التدخلات المقترحة</h4>
               <p className="text-sm text-muted-foreground mb-3">
-                Suggest: Moisture Barrier Installation
+                اقتراح: تركيب حاجز الرطوبة
               </p>
               <Button size="sm" variant="outline" className="w-full">
-                Simulate Impact of New Construction
+                محاكاة تأثير البناء الجديد
               </Button>
             </Card>
           </TabsContent>

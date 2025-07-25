@@ -82,18 +82,20 @@ const HeritageMap: React.FC<HeritageMapProps> = ({ villages, onVillageSelect, se
             <Popup>
               <div className="text-sm">
                 <h3 className="font-semibold text-foreground">{village.name}</h3>
-                <p className="text-muted-foreground capitalize">
-                  Status: <span className={`font-medium ${
+                <p className="text-muted-foreground">
+                  الحالة: <span className={`font-medium ${
                     village.status === 'high' ? 'text-heritage-danger' :
                     village.status === 'moderate' ? 'text-heritage-warning' :
                     village.status === 'low' ? 'text-heritage-success' :
                     'text-muted-foreground'
                   }`}>
-                    {village.status === 'undocumented' ? 'Not Documented' : `${village.status} Risk`}
+                    {village.status === 'undocumented' ? 'غير موثق' : 
+                     village.status === 'high' ? 'خطر مرتفع' :
+                     village.status === 'moderate' ? 'خطر متوسط' : 'خطر منخفض'}
                   </span>
                 </p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  Click for detailed view
+                  انقر للعرض التفصيلي
                 </p>
               </div>
             </Popup>

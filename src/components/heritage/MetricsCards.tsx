@@ -31,7 +31,7 @@ const MetricsCards: React.FC<MetricsCardsProps> = ({ data }) => {
       <Card className="border-l-4 border-l-primary">
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-sm font-medium text-muted-foreground">
-            Villages Documented
+            القرى الموثقة
           </CardTitle>
           <MapPin className="h-4 w-4 text-primary" />
         </CardHeader>
@@ -41,7 +41,7 @@ const MetricsCards: React.FC<MetricsCardsProps> = ({ data }) => {
           </div>
           <div className="flex items-center justify-between mt-2">
             <p className="text-xs text-muted-foreground">
-              Heritage Villages
+              القرى التراثية
             </p>
             <Badge variant="secondary" className="text-xs">
               {progressPercentage}%
@@ -60,7 +60,7 @@ const MetricsCards: React.FC<MetricsCardsProps> = ({ data }) => {
       <Card className="border-l-4 border-l-heritage-danger">
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-sm font-medium text-muted-foreground">
-            High Risk Villages
+            القرى عالية الخطر
           </CardTitle>
           <AlertTriangle className="h-4 w-4 text-heritage-danger" />
         </CardHeader>
@@ -69,11 +69,11 @@ const MetricsCards: React.FC<MetricsCardsProps> = ({ data }) => {
             {data.highRisk}
           </div>
           <p className="text-xs text-muted-foreground mt-2">
-            Require immediate attention
+            تتطلب اهتماماً فورياً
           </p>
           <div className="flex items-center gap-1 mt-2">
             <TrendingUp className="h-3 w-3 text-heritage-danger" />
-            <span className="text-xs text-heritage-danger">+2 from last month</span>
+            <span className="text-xs text-heritage-danger">+2 من الشهر الماضي</span>
           </div>
         </CardContent>
       </Card>
@@ -82,7 +82,7 @@ const MetricsCards: React.FC<MetricsCardsProps> = ({ data }) => {
       <Card className="border-l-4 border-l-heritage-success">
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-sm font-medium text-muted-foreground">
-            Active IoT Monitoring
+            مراقبة إنترنت الأشياء النشطة
           </CardTitle>
           <Wifi className="h-4 w-4 text-heritage-success" />
         </CardHeader>
@@ -91,11 +91,11 @@ const MetricsCards: React.FC<MetricsCardsProps> = ({ data }) => {
             {data.iotDeployments}
           </div>
           <p className="text-xs text-muted-foreground mt-2">
-            Villages with sensor networks
+            القرى مع شبكات الاستشعار
           </p>
           <div className="flex items-center gap-1 mt-2">
             <Activity className="h-3 w-3 text-heritage-success" />
-            <span className="text-xs text-heritage-success">98.5% uptime</span>
+            <span className="text-xs text-heritage-success">98.5% وقت التشغيل</span>
           </div>
         </CardContent>
       </Card>
@@ -104,7 +104,7 @@ const MetricsCards: React.FC<MetricsCardsProps> = ({ data }) => {
       <Card className="border-l-4 border-l-accent">
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-sm font-medium text-muted-foreground">
-            Structures Monitored
+            المباني المراقبة
           </CardTitle>
           <Building className="h-4 w-4 text-accent-foreground" />
         </CardHeader>
@@ -113,11 +113,11 @@ const MetricsCards: React.FC<MetricsCardsProps> = ({ data }) => {
             {data.structuresMonitored.toLocaleString()}
           </div>
           <p className="text-xs text-muted-foreground mt-2">
-            Individual structures tracked
+            المباني الفردية المتابعة
           </p>
           <div className="flex items-center gap-1 mt-2">
             <Shield className="h-3 w-3 text-accent-foreground" />
-            <span className="text-xs text-accent-foreground">Real-time monitoring</span>
+            <span className="text-xs text-accent-foreground">مراقبة في الوقت الفعلي</span>
           </div>
         </CardContent>
       </Card>
