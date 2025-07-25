@@ -52,6 +52,17 @@ export default {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))'
 				},
+				heritage: {
+					success: 'hsl(var(--heritage-success))',
+					'success-foreground': 'hsl(var(--heritage-success-foreground))',
+					warning: 'hsl(var(--heritage-warning))',
+					'warning-foreground': 'hsl(var(--heritage-warning-foreground))',
+					danger: 'hsl(var(--heritage-danger))',
+					'danger-foreground': 'hsl(var(--heritage-danger-foreground))',
+					earth: 'hsl(var(--heritage-earth))',
+					sand: 'hsl(var(--heritage-sand))',
+					stone: 'hsl(var(--heritage-stone))'
+				},
 				sidebar: {
 					DEFAULT: 'hsl(var(--sidebar-background))',
 					foreground: 'hsl(var(--sidebar-foreground))',
