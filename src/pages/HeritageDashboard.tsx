@@ -4,17 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
-import { 
-  Calendar, 
-  Clock, 
-  Settings, 
-  Bell,
-  MapPin,
-  Shield,
-  BarChart3,
-  Menu
-} from 'lucide-react';
-
+import { Calendar, Clock, Settings, Bell, MapPin, Shield, BarChart3, Menu } from 'lucide-react';
 import HeritageMap, { Village } from '@/components/heritage/HeritageMap';
 import VillageProfile from '@/components/heritage/VillageProfile';
 import MetricsCards from '@/components/heritage/MetricsCards';
@@ -22,134 +12,122 @@ import RegionalStats from '@/components/heritage/RegionalStats';
 import SmartSuggestions from '@/components/heritage/SmartSuggestions';
 
 // Mock data
-const mockVillages: Village[] = [
-  {
-    id: '1',
-    name: 'Al-Soudah Village',
-    position: [18.2742, 42.3647],
-    status: 'low',
-    region: 'Abha Region',
-    architecturalStyle: 'Traditional Stone & Mud',
-    lastSurvey: 'March 2024',
-    iotStatus: true,
-    structureCount: 45
-  },
-  {
-    id: '2',
-    name: 'Rijal Almaa',
-    position: [18.2028, 42.2428],
-    status: 'low',
-    region: 'Abha Region',
-    architecturalStyle: 'Multi-story Stone',
-    lastSurvey: 'February 2024',
-    iotStatus: true,
-    structureCount: 67
-  },
-  {
-    id: '3',
-    name: 'Al-Yanfa Village',
-    position: [18.1883, 42.5234],
-    status: 'high',
-    region: 'Khamis Mushait Region',
-    architecturalStyle: 'Traditional Mud & Stone',
-    lastSurvey: 'January 2024',
-    iotStatus: true,
-    structureCount: 23,
-    alerts: ['High humidity detected', 'Structural damage risk']
-  },
-  {
-    id: '4',
-    name: 'Tanomah Heritage Site',
-    position: [18.9167, 42.1500],
-    status: 'moderate',
-    region: 'Tanomah Region',
-    architecturalStyle: 'Mountain Village Style',
-    lastSurvey: 'April 2024',
-    iotStatus: true,
-    structureCount: 34
-  },
-  {
-    id: '5',
-    name: 'Habalah Village',
-    position: [18.1347, 42.4128],
-    status: 'moderate',
-    region: 'Abha Region',
-    architecturalStyle: 'Cliff-side Architecture',
-    lastSurvey: 'March 2024',
-    iotStatus: false,
-    structureCount: 12
-  },
-  {
-    id: '6',
-    name: 'Wadi Bin Hashbal',
-    position: [18.3421, 42.6234],
-    status: 'high',
-    region: 'Khamis Mushait Region',
-    architecturalStyle: 'Wadi Settlement',
-    lastSurvey: 'February 2024',
-    iotStatus: false,
-    structureCount: 19
-  },
-  {
-    id: '7',
-    name: 'Al-Abla Village',
-    position: [18.1567, 42.3847],
-    status: 'undocumented',
-    region: 'Abha Region',
-    architecturalStyle: 'Unknown',
-    iotStatus: false,
-    structureCount: 0
-  },
-  {
-    id: '8',
-    name: 'Bani Malik Village',
-    position: [18.2889, 42.4567],
-    status: 'moderate',
-    region: 'Abha Region',
-    architecturalStyle: 'Traditional Terraced',
-    lastSurvey: 'May 2024',
-    iotStatus: true,
-    structureCount: 56
-  },
-  {
-    id: '9',
-    name: 'Al-Mikhwah',
-    position: [19.0447, 41.9428],
-    status: 'low',
-    region: 'Tanomah Region',
-    architecturalStyle: 'Coastal Mountain',
-    lastSurvey: 'April 2024',
-    iotStatus: true,
-    structureCount: 38
-  },
-  {
-    id: '10',
-    name: 'Ahad Rufaidah',
-    position: [18.0742, 42.7234],
-    status: 'high',
-    region: 'Khamis Mushait Region',
-    architecturalStyle: 'Valley Settlement',
-    lastSurvey: 'January 2024',
-    iotStatus: true,
-    structureCount: 29
-  }
-];
-
+const mockVillages: Village[] = [{
+  id: '1',
+  name: 'Al-Soudah Village',
+  position: [18.2742, 42.3647],
+  status: 'low',
+  region: 'Abha Region',
+  architecturalStyle: 'Traditional Stone & Mud',
+  lastSurvey: 'March 2024',
+  iotStatus: true,
+  structureCount: 45
+}, {
+  id: '2',
+  name: 'Rijal Almaa',
+  position: [18.2028, 42.2428],
+  status: 'low',
+  region: 'Abha Region',
+  architecturalStyle: 'Multi-story Stone',
+  lastSurvey: 'February 2024',
+  iotStatus: true,
+  structureCount: 67
+}, {
+  id: '3',
+  name: 'Al-Yanfa Village',
+  position: [18.1883, 42.5234],
+  status: 'high',
+  region: 'Khamis Mushait Region',
+  architecturalStyle: 'Traditional Mud & Stone',
+  lastSurvey: 'January 2024',
+  iotStatus: true,
+  structureCount: 23,
+  alerts: ['High humidity detected', 'Structural damage risk']
+}, {
+  id: '4',
+  name: 'Tanomah Heritage Site',
+  position: [18.9167, 42.1500],
+  status: 'moderate',
+  region: 'Tanomah Region',
+  architecturalStyle: 'Mountain Village Style',
+  lastSurvey: 'April 2024',
+  iotStatus: true,
+  structureCount: 34
+}, {
+  id: '5',
+  name: 'Habalah Village',
+  position: [18.1347, 42.4128],
+  status: 'moderate',
+  region: 'Abha Region',
+  architecturalStyle: 'Cliff-side Architecture',
+  lastSurvey: 'March 2024',
+  iotStatus: false,
+  structureCount: 12
+}, {
+  id: '6',
+  name: 'Wadi Bin Hashbal',
+  position: [18.3421, 42.6234],
+  status: 'high',
+  region: 'Khamis Mushait Region',
+  architecturalStyle: 'Wadi Settlement',
+  lastSurvey: 'February 2024',
+  iotStatus: false,
+  structureCount: 19
+}, {
+  id: '7',
+  name: 'Al-Abla Village',
+  position: [18.1567, 42.3847],
+  status: 'undocumented',
+  region: 'Abha Region',
+  architecturalStyle: 'Unknown',
+  iotStatus: false,
+  structureCount: 0
+}, {
+  id: '8',
+  name: 'Bani Malik Village',
+  position: [18.2889, 42.4567],
+  status: 'moderate',
+  region: 'Abha Region',
+  architecturalStyle: 'Traditional Terraced',
+  lastSurvey: 'May 2024',
+  iotStatus: true,
+  structureCount: 56
+}, {
+  id: '9',
+  name: 'Al-Mikhwah',
+  position: [19.0447, 41.9428],
+  status: 'low',
+  region: 'Tanomah Region',
+  architecturalStyle: 'Coastal Mountain',
+  lastSurvey: 'April 2024',
+  iotStatus: true,
+  structureCount: 38
+}, {
+  id: '10',
+  name: 'Ahad Rufaidah',
+  position: [18.0742, 42.7234],
+  status: 'high',
+  region: 'Khamis Mushait Region',
+  architecturalStyle: 'Valley Settlement',
+  lastSurvey: 'January 2024',
+  iotStatus: true,
+  structureCount: 29
+}];
 const metricsData = {
-  totalVillages: { documented: 42, total: 60 },
+  totalVillages: {
+    documented: 42,
+    total: 60
+  },
   highRisk: 7,
   iotDeployments: 35,
   structuresMonitored: 2150
 };
-
 const HeritageDashboard: React.FC = () => {
   const [selectedVillage, setSelectedVillage] = useState<Village | null>(null);
   const [currentTime] = useState(new Date());
-
   const handleVillageSelect = (village: Village) => {
     setSelectedVillage(village);
   };
-
   const formatDate = (date: Date) => {
     return new Intl.DateTimeFormat('en-US', {
       weekday: 'long',
@@ -158,7 +136,6 @@ const HeritageDashboard: React.FC = () => {
       day: 'numeric'
     }).format(date);
   };
-
   const formatTime = (date: Date) => {
     return new Intl.DateTimeFormat('en-US', {
       hour: '2-digit',
@@ -166,9 +143,7 @@ const HeritageDashboard: React.FC = () => {
       timeZoneName: 'short'
     }).format(date);
   };
-
-  return (
-    <div className="min-h-screen bg-background">
+  return <div className="min-h-screen bg-background">
       {/* Header */}
       <header className="border-b bg-card shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -178,9 +153,7 @@ const HeritageDashboard: React.FC = () => {
               <div className="flex items-center gap-2">
                 <Shield className="h-8 w-8 text-primary" />
                 <div>
-                  <h1 className="text-xl font-bold text-foreground">
-                    HeritageSync
-                  </h1>
+                  <h1 className="text-xl font-bold text-foreground">Bunyan</h1>
                   <p className="text-xs text-muted-foreground">
                     Aseer Heritage Preservation Dashboard
                   </p>
@@ -275,22 +248,13 @@ const HeritageDashboard: React.FC = () => {
                     </Badge>
                   </div>
                 </div>
-                <HeritageMap
-                  villages={mockVillages}
-                  onVillageSelect={handleVillageSelect}
-                  selectedVillage={selectedVillage}
-                />
+                <HeritageMap villages={mockVillages} onVillageSelect={handleVillageSelect} selectedVillage={selectedVillage} />
               </section>
 
               {/* Village Profile Modal/Panel */}
-              {selectedVillage && (
-                <section>
-                  <VillageProfile
-                    village={selectedVillage}
-                    onClose={() => setSelectedVillage(null)}
-                  />
-                </section>
-              )}
+              {selectedVillage && <section>
+                  <VillageProfile village={selectedVillage} onClose={() => setSelectedVillage(null)} />
+                </section>}
 
               {/* Smart Suggestions */}
               <section>
@@ -320,8 +284,6 @@ const HeritageDashboard: React.FC = () => {
           </div>
         </div>
       </footer>
-    </div>
-  );
+    </div>;
 };
-
 export default HeritageDashboard;
