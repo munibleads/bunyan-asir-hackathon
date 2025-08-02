@@ -1,7 +1,12 @@
+import Layout from '@/components/heritage/Layout';
 import HeritageDashboard from './HeritageDashboard';
 
 const Index = () => {
-  return <HeritageDashboard />;
+  return (
+    <Layout>
+      <HeritageDashboard />
+    </Layout>
+  );
 };
 
 export default Index;

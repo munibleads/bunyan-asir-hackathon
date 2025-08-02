@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
-import { Card } from '@/components/ui/card';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 
@@ -58,12 +57,12 @@ const HeritageMap: React.FC<HeritageMapProps> = ({ villages, onVillageSelect, se
   const center: [number, number] = [18.2465, 42.5058]; // Abha, Aseer region
 
   return (
-    <Card className="w-full h-[600px] overflow-hidden">
+    <div className="w-full" style={{ height: "600px" }}>
       <MapContainer
         center={center}
         zoom={10}
         style={{ height: '100%', width: '100%' }}
-        className="z-10"
+        className="z-10 rounded-lg"
       >
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -102,7 +101,7 @@ const HeritageMap: React.FC<HeritageMapProps> = ({ villages, onVillageSelect, se
           </Marker>
         ))}
       </MapContainer>
-    </Card>
+    </div>
   );
 };
 

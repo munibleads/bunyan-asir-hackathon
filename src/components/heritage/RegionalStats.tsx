@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Progress } from '@/components/ui/progress';
 import { BarChart3, PieChart } from 'lucide-react';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 interface RegionalData {
   region: string;
@@ -15,27 +16,27 @@ interface RegionalData {
   total: number;
 }
 
-const mockRegionalData: RegionalData[] = [
+const getMockRegionalData = (t: (key: string) => string): RegionalData[] => [
   {
-    region: 'منطقة أبها',
+    region: t('abhaRegion'),
     villages: { low: 8, moderate: 3, high: 2 },
     documented: 13,
     total: 18
   },
   {
-    region: 'منطقة خميس مشيط',
+    region: t('khamisMushaitRegion'),
     villages: { low: 6, moderate: 2, high: 3 },
     documented: 11,
     total: 16
   },
   {
-    region: 'منطقة تنومة',
+    region: t('tanomahRegion'),
     villages: { low: 4, moderate: 4, high: 1 },
     documented: 9,
     total: 12
   },
   {
-    region: 'منطقة بيشة',
+    region: t('bishaRegion'),
     villages: { low: 5, moderate: 2, high: 1 },
     documented: 8,
     total: 14
@@ -44,11 +45,13 @@ const mockRegionalData: RegionalData[] = [
 
 const RegionalStats: React.FC = () => {
   const [selectedRegion, setSelectedRegion] = useState<string>('all');
+  const { t } = useLanguage();
+  const mockRegionalData = getMockRegionalData(t);
 
   const getSelectedData = () => {
     if (selectedRegion === 'all') {
       return {
-        region: 'كل منطقة عسير',
+        region: t('allAsirRegion'),
         villages: mockRegionalData.reduce(
           (acc, region) => ({
             low: acc.low + region.villages.low,
@@ -73,15 +76,15 @@ const RegionalStats: React.FC = () => {
       {/* Region Selector */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-lg font-semibold">الإحصائيات الإقليمية</CardTitle>
+          <CardTitle className="text-lg font-semibold">{t('regionalStats')}</CardTitle>
         </CardHeader>
         <CardContent>
           <Select value={selectedRegion} onValueChange={setSelectedRegion}>
             <SelectTrigger className="w-full">
-              <SelectValue placeholder="اختر المنطقة" />
+              <SelectValue placeholder={t('selectRegion')} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">كل منطقة عسير</SelectItem>
+              <SelectItem value="all">{t('allAsirRegion')}</SelectItem>
               {mockRegionalData.map((region) => (
                 <SelectItem key={region.region} value={region.region}>
                   {region.region}
@@ -97,13 +100,13 @@ const RegionalStats: React.FC = () => {
         <CardHeader className="flex flex-row items-center gap-2">
           <BarChart3 className="h-5 w-5 text-primary" />
           <CardTitle className="text-base font-semibold">
-            القرى حسب مستوى الخطر - {data.region}
+            {t('villagesByRisk')} - {data.region}
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-medium text-heritage-success">خطر منخفض</span>
+              <span className="text-sm font-medium text-heritage-success">{t('lowRisk')}</span>
               <span className="text-sm font-bold">{data.villages.low}</span>
             </div>
             <Progress 
@@ -115,7 +118,7 @@ const RegionalStats: React.FC = () => {
             />
 
             <div className="flex items-center justify-between">
-              <span className="text-sm font-medium text-heritage-warning">خطر متوسط</span>
+              <span className="text-sm font-medium text-heritage-warning">{t('moderateRisk')}</span>
               <span className="text-sm font-bold">{data.villages.moderate}</span>
             </div>
             <Progress 
@@ -124,7 +127,7 @@ const RegionalStats: React.FC = () => {
             />
 
             <div className="flex items-center justify-between">
-              <span className="text-sm font-medium text-heritage-danger">خطر مرتفع</span>
+              <span className="text-sm font-medium text-heritage-danger">{t('highRisk')}</span>
               <span className="text-sm font-bold">{data.villages.high}</span>
             </div>
             <Progress 
@@ -135,7 +138,7 @@ const RegionalStats: React.FC = () => {
 
           <div className="pt-2 border-t">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-medium">إجمالي القرى</span>
+              <span className="text-sm font-medium">{t('totalVillages')}</span>
               <span className="text-sm font-bold">{totalVillages}</span>
             </div>
           </div>
@@ -147,14 +150,14 @@ const RegionalStats: React.FC = () => {
         <CardHeader className="flex flex-row items-center gap-2">
           <PieChart className="h-5 w-5 text-primary" />
           <CardTitle className="text-base font-semibold">
-            تقدم التوثيق - {data.region}
+            {t('documentationProgress')} - {data.region}
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="text-center">
             <div className="text-3xl font-bold text-primary">{documentationProgress}%</div>
             <p className="text-sm text-muted-foreground">
-              {data.documented} من {data.total} قرية موثقة
+              {data.documented} {t('of')} {data.total} {t('villagesDocumented')}
             </p>
           </div>
 
@@ -173,11 +176,11 @@ const RegionalStats: React.FC = () => {
 
           <div className="pt-2 border-t space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-sm">موثق</span>
+              <span className="text-sm">{t('documented')}</span>
               <span className="text-sm font-medium text-heritage-success">{data.documented}</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-sm">متبقي</span>
+              <span className="text-sm">{t('remaining')}</span>
               <span className="text-sm font-medium text-heritage-warning">{data.total - data.documented}</span>
             </div>
           </div>

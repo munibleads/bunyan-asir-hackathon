@@ -126,6 +126,13 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+  }
+
   body {
     @apply bg-background text-foreground;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -162,4 +169,36 @@ All colors MUST be HSL.
   [dir="rtl"] .mr-2 { margin-left: 0.5rem; margin-right: 0; }
   [dir="rtl"] .ml-1 { margin-right: 0.25rem; margin-left: 0; }
   [dir="rtl"] .ml-2 { margin-right: 0.5rem; margin-left: 0; }
+  
+  /* Border fixes for RTL */
+  [dir="rtl"] .border-l-4 { border-left: none; border-right: 4px solid; }
+  [dir="rtl"] .border-l-2 { border-left: none; border-right: 2px solid; }
+  
+  /* Text alignment for RTL */
+  [dir="rtl"] .text-left { text-align: right; }
+  [dir="rtl"] .text-right { text-align: left; }
+  
+  /* Flexbox direction fixes for RTL */
+  [dir="rtl"] .flex-row { flex-direction: row-reverse; }
+  [dir="rtl"] .flex-row-reverse { flex-direction: row; }
+  
+  /* Badge and component spacing fixes */
+  [dir="rtl"] .space-x-2 > * + * { margin-left: 0; margin-right: 0.5rem; }
+  [dir="rtl"] .gap-2 { gap: 0.5rem; }
+  
+  /* Dropdown and popover positioning */
+  [dir="rtl"] .origin-top-right { transform-origin: top left; }
+  [dir="rtl"] .origin-top-left { transform-origin: top right; }
+}
+
+/* Override Sidebar default styles that conflict with our layout */
+.group\/sidebar-wrapper {
+  min-height: 100vh !important;
+  height: 100vh !important;
+  overflow: hidden !important;
+}
+
+[data-component-name="SidebarInset"] {
+  min-height: 0 !important;
+  height: 100% !important;
 }
